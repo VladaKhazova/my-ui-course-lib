@@ -1,5 +1,5 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { themeVars } from '../theme/theme.css';
+import { themeVars } from '../../theme/theme.css';
 
 export const button = style({
     display: 'inline-flex',

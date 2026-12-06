@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { Button } from "./components/Button.tsx";
-import { DatePicker } from "./components/DatePicker.tsx";
+import { Button } from './components/Button/Button';
+import { DatePicker } from './components/DatePicker/DatePicker';
 import { ButtonThemes } from "./examples/ButtonThemes";
 import { CalendarExamples } from "./examples/CalendarExamples";
 import "./App.css";

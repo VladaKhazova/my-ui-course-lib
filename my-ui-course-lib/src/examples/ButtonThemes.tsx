@@ -1,4 +1,4 @@
-import { Button } from "../components/Button";
+import { Button } from '../components/Button/Button';
 import { ThemeContext } from "../theme/ThemeContext";
 import { blueButtonTokens, berryButtonTokens } from "./buttonThemeTokens";
 

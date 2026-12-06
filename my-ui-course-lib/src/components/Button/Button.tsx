@@ -1,8 +1,8 @@
 import React, { useContext } from "react";
 import type {ButtonAllProps} from "./ButtonProps";
 import * as styles from "./Button.css.ts";
-import { ThemeTokensContext } from "../theme/tokensContext";
-import { themeClass } from "../theme/theme.css";
+import { ThemeTokensContext } from '../../theme/tokensContext';
+import { themeClass } from '../../theme/theme.css';
 
 export function Button({
         as = "button",
