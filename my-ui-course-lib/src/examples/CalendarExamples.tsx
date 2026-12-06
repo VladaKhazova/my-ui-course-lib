@@ -4,7 +4,7 @@ import { endOfMonth, startOfDay, startOfMonth } from '../components/Calendar/cal
 import { LocaleContext, ruRU, enUS, arEG } from '../locale/locale';
 import { ThemeContext } from '../theme/ThemeContext';
 import type { ThemeName } from '../theme/theme.css';
-import { Button } from '../components/Button';
+import { Button } from '../components/Button/Button';
 import * as calendarStyles from '../components/Calendar/Calendar.css';
 import * as styles from './CalendarExamples.css';
 

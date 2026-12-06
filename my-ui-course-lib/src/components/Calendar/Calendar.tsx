@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { Button } from '../Button';
+import { Button } from '../Button/Button';
 import { useLocale } from '../../locale/locale';
 import { ThemeContext } from '../../theme/ThemeContext';
 import type { CalendarProps } from './Calendar.types';
@@ -67,7 +67,7 @@ export function Calendar({
     function handleToday() {
         if (isDateUnavailable(today, limits)) return;
         moveFocus(today);
-        selectDate(today);
+        onValueChange(startOfDay(today));
     }
 
     function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, date: Date) {
