@@ -109,7 +109,7 @@ export function DatePicker({
                 ? "success"
                 : status;
 
-    const description = errorText ?? autoErrorText ?? warningText ?? successText ?? helperText;
+    const description = errorText ?? (autoErrorText || undefined) ?? warningText ?? successText ?? helperText;
     const isInvalid = visualStatus === "error";
     const canClear = clearable && Boolean(currentValue) && !disabled && !readOnly;
 

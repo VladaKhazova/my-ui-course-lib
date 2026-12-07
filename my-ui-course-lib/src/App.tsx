@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
-import { Button } from "./components/Button.tsx";
-import { DatePicker } from "./components/DatePicker.tsx";
+import { Button } from './components/Button/Button';
+import { DatePicker } from './components/DatePicker/DatePicker';
+import { ButtonThemes } from "./examples/ButtonThemes";
+import { CalendarExamples } from "./examples/CalendarExamples";
 import "./App.css";
 
 function App() {
@@ -16,6 +18,7 @@ function App() {
 
     return (
         <div className="buttons-page">
+            <CalendarExamples />
             <div className="buttons-page__header">
                 <h1 className="buttons-page__title">
                     Кнопки. размеры, состояния, вариации.
@@ -29,9 +32,10 @@ function App() {
 
                 <Button as="a" href="#" variant="outline" size="s" ref={linkRef}>link</Button>
 
-                <input type="text" ref={inputRef} onClick={() => console.log(inputRef.current)} />
+                <input type="text" name="ref-example" aria-label="Проверка ref поля ввода" ref={inputRef} onClick={() => console.log(inputRef.current)} />
 
             </div>
+            <ButtonThemes />
             <div className="buttons-page__grid">
                 <div className="buttons-page__header-hint">default</div>
                 <div className="buttons-page__header-hint">hover</div>
