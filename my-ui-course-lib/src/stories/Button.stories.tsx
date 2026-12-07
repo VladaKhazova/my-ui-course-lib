@@ -13,10 +13,43 @@ const meta = {
     args: {
         as: 'button',
         children: 'Сохранить',
+        type: 'button',
         variant: 'fill',
         size: 's',
+        ButtonState: 'default',
         disabled: false,
         onClick: fn(),
+    },
+
+    render: (args) => {
+        const common = {
+            children: args.children,
+            variant: args.variant,
+            size: args.size,
+            ButtonState: args.ButtonState,
+            disabled: args.disabled,
+        };
+
+        return args.as === 'a'
+            ? (
+                <Button
+                    {...common}
+                    as="a"
+                    href={args.href ?? '#details'}
+                    onClick={(event) => {
+                        event.preventDefault();
+                        args.onClick?.(event);
+                    }}
+                />
+            )
+            : (
+                <Button
+                    {...common}
+                    as="button"
+                    type={args.type ?? 'button'}
+                    onClick={args.onClick}
+                />
+            );
     },
 } satisfies Meta<typeof Button>;
 
@@ -51,6 +84,23 @@ export const Text: Story = {
 
 export const Disabled: Story = {
     args: {
+        disabled: true,
+    },
+};
+
+export const Link: Story = {
+    args: {
+        as: 'a',
+        children: 'Подробнее',
+        href: '#details',
+    },
+};
+
+export const DisabledLink: Story = {
+    args: {
+        as: 'a',
+        children: 'Подробнее',
+        href: '#details',
         disabled: true,
     },
 };

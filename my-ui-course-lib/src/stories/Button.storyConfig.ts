@@ -14,8 +14,34 @@ export default function App() {
 export const buttonStoryConfig = {
     argTypes: {
         children: {
+            name: 'Текст кнопки',
             control: 'text',
             description: 'Содержимое кнопки.',
+        },
+
+        as: {
+            control: 'select',
+            options: ['button', 'a'],
+            description: 'HTML-элемент: кнопка или ссылка.',
+            table: {
+                defaultValue: { summary: 'button' },
+            },
+        },
+
+        href: {
+            control: 'text',
+            if: { arg: 'as', eq: 'a' },
+            description: 'Адрес ссылки.',
+        },
+
+        type: {
+            control: 'select',
+            options: ['button', 'submit', 'reset'],
+            if: { arg: 'as', eq: 'button' },
+            description: 'Тип HTML-кнопки.',
+            table: {
+                defaultValue: { summary: 'button' },
+            },
         },
 
         variant: {
@@ -33,6 +59,16 @@ export const buttonStoryConfig = {
             description: 'Размер кнопки.',
             table: {
                 defaultValue: { summary: 's' },
+            },
+        },
+
+        ButtonState: {
+            name: 'Состояние',
+            control: 'select',
+            options: ['default', 'hover', 'active'],
+            description: 'Состояние для демонстрации внешнего вида.',
+            table: {
+                defaultValue: { summary: 'default' },
             },
         },
 
@@ -57,8 +93,12 @@ export const buttonStoryConfig = {
         controls: {
             include: [
                 'children',
+                'as',
+                'href',
+                'type',
                 'variant',
                 'size',
+                'ButtonState',
                 'disabled',
                 'onClick',
             ],
@@ -67,7 +107,7 @@ export const buttonStoryConfig = {
         docs: {
             description: {
                 component:
-                    'Кнопка с тремя вариантами, размерами S/M/L и настройкой через токены темы.',
+                    'Кнопка или ссылка с тремя вариантами, размерами S/M/L и настройкой через токены темы.',
             },
         },
     },
